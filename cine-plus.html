@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0A">
+<title>Cine Plus +18</title>
+<!-- Favicon rosa (SVG inline). Para trocar a cor, altere %23FF2E93 -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23FF2E93'/%3E%3Ctext x='16' y='21' font-size='12' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3E%2B18%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
+
+<!-- Edite tudo pelo painel.py (link, preço, cores, textos, FAQ, seções e modelos). Ou à mão: CONFIG e MODELOS no bloco de script logo abaixo. -->
+
+<script>
+/* ==================== CONFIGURAÇÃO (edite aqui) ==================== */
+/*CONFIG_INICIO*/
+const CONFIG = {
+  "linkAssinatura": "https://syncpaycheckout.com/checkout/a367f4c1-601b-4da0-a3e7-9d9f2227faf1+a367f2f8-c6f2-4b0b-b375-2c5d5f23f6c8",
+  "preco": "19,90",
+  "urlSair": "https://www.google.com",
+  "previasLivres": 2,
+  "tituloAba": "Cine Plus +18",
+  "logo": {
+    "parte1": "CINE",
+    "parte2": "PLUS",
+    "selo": "+18",
+    "imagem": ""
+  },
+  "cores": {
+    "rosa": "#FF2E93",
+    "rosaEscuro": "#C2185B",
+    "fundo": "#0A0A0A"
+  },
+  "textos": {
+    "botaoAssinar": "ASSINAR",
+    "botaoHero": "ASSINAR CINE PLUS POR R$ {preco}",
+    "botaoPrevia": "Ver prévia",
+    "botaoModal": "ASSINAR E LIBERAR TODO CINE PLUS — R$ {preco}",
+    "etiquetaHero": "Em destaque",
+    "idadeTitulo": "Este site contém conteúdo para maiores de 18 anos",
+    "idadeTexto": "Ao continuar, você declara ter 18 anos ou mais.",
+    "idadeBotao": "Tenho 18 anos ou mais",
+    "planoTitulo": "Plano Cine Plus",
+    "planoSelo": "ACESSO TOTAL",
+    "planoBotao": "ASSINAR AGORA",
+    "periodo": "/mês",
+    "faqTitulo": "Perguntas frequentes",
+    "rodape": "Conteúdo exclusivo para maiores de 18 anos",
+    "copyright": "© Cine Plus +18"
+  },
+  "faixa": [
+    "Acesso Completo de Todas Categorias",
+    "Pagamento via pix",
+    "Cancele quando quiser"
+  ],
+  "beneficios": [
+    "Acesso a Todas Categorias",
+    "Novos conteúdos toda semana",
+    "Cancele quando quiser",
+    "Acesso pelo celular"
+  ],
+  "faq": [
+    {
+      "p": "Como funciona?",
+      "r": "Você assina, recebe o acesso no celular e libera todas as Todas Categorias e prévias. Novos conteúdos entram toda semana."
+    },
+    {
+      "p": "Quais as formas de pagamento?",
+      "r": "As formas disponíveis aparecem na tela de pagamento, Pix como a forma de pagamento mais rapida."
+    },
+    {
+      "p": "Como cancelar?",
+      "r": "Você pode cancelar quando quiser. Siga as instruções do e-mail de confirmação ou fale com o suporte."
+    },
+    {
+      "p": "Como aparece a cobrança na fatura?",
+      "r": "O pagamento é processado pelo meio de pagamento escolhido, e o nome na fatura é o definido por ele. Seus dados não são divulgados."
+    }
+  ],
+  "rodapeLinks": [
+    {
+      "texto": "Termos de Uso",
+      "url": "#"
+    },
+    {
+      "texto": "Política de Privacidade",
+      "url": "#"
+    },
+    {
+      "texto": "Contato",
+      "url": "#"
+    }
+  ],
+  "secoes": [
+    {
+      "titulo": "Top 10 hoje",
+      "regra": "top10",
+      "n": 10
+    },
+    {
+      "titulo": "Em destaque",
+      "regra": "primeiras",
+      "n": 8
+    },
+    {
+      "titulo": "Novidades",
+      "regra": "nova",
+      "n": 10
+    },
+    {
+      "titulo": "Mais assistidas",
+      "regra": "top",
+      "n": 10
+    },
+    {
+      "titulo": "Populares da semana",
+      "regra": "inversa",
+      "n": 10
+    }
+  ]
+};
+/*CONFIG_FIM*/
+// Tudo acima é editado pelo painel.py. Se preferir, também pode editar à mão (mantenha o formato).
+const LINK_ASSINATURA = CONFIG.linkAssinatura, PRECO = CONFIG.preco, URL_SAIR = CONFIG.urlSair, PREVIAS_LIVRES = CONFIG.previasLivres;
+const _h = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const LOGO = CONFIG.logo.imagem
+  ? `<img src="${_h(CONFIG.logo.imagem)}" alt="${_h(CONFIG.logo.parte1 + " " + CONFIG.logo.parte2)}" height="30">`
+  : `<span>${_h(CONFIG.logo.parte1)}</span><b>${_h(CONFIG.logo.parte2)}</b>` + (CONFIG.logo.selo ? `<i>${_h(CONFIG.logo.selo)}</i>` : "");
+
+// Imagens de exemplo (placeholders). Troque P("...") e PV("...") pela URL da sua imagem, entre aspas.
+const P  = (s, w = 600, h = 900) => `https://picsum.photos/seed/${s}/${w}/${h}`; // capa (2:3)
+const PV = s => P(s, 800, 1000);                                                  // prévia (4:5)
+
+// MODELOS: a primeira da lista vira o banner principal. selo: "NOVA", "TOP" ou "".
+const MODELOS = [
+  { id: 1, nome: "Novinhas Faveladas +18", capa: "https://cdn.imgup.com.br/apBvf713K0U0ggKKSNizOT.webp", descricao: "PACK COM 299+ VIDEOS E FOTOS", selo: "NOVA",
+    previas: ["https://cdn.imgup.com.br/bmLDdHhNNHCeZrlVssf9o9.webp", "https://cdn.imgup.com.br/nER8rldNQ03l3ISgt3Arg4.webp", "https://cdn.imgup.com.br/6vuJiJR64E1pj1FbIjHI7K.webp", "https://cdn.imgup.com.br/YddrgkqQgrhguBeaIOqZIP.webp"] },
+  { id: 2, nome: "Caseirinhos BR", capa: "https://cdn.imgup.com.br/MbWqv04SeXe3SsJDdrNkIv.webp", descricao: "PACK COM 299+ VIDEOS E FOTOS", selo: "TOP",
+    previas: ["https://i.ibb.co/gbdzdrp2/paint-blurred-gaussian-12.png", "https://i.ibb.co/9B5TCDp/paint-blurred-gaussian-13.png", "https://i.ibb.co/qY7v7WPg/videoframe-1278.png", "https://i.ibb.co/8DyVNMg2/videoframe-474.png"] },
+  { id: 3, nome: "Vazados Caiu Na Net", capa: "https://cdn.imgup.com.br/xA82eMUm69PrTbKsc7QFbn.webp", descricao: "PACK COM 299+ VIDEOS E FOTOS", selo: "",
+    previas: ["https://cdn.imgup.com.br/m81IulvJMiYpMLHbv0e0no.webp", "https://cdn.imgup.com.br/GyZ6C5GEza1M9X4Wzw9JHZ.webp", "https://s43.erome.com/9478/I1SYJYm9/YIdtlpsw.jpg?v=1794183052", "https://s64.erome.com/9598/urM9nigq/GuwMXcQI.jpg?v=1795817424"] },
+  { id: 4, nome: "Morenas Gostosas", capa: "https://cdn.imgup.com.br/Mz5VVVHOwPKzDTdAllV0Ju.webp", descricao: "PACK COM 299+ VIDEOS E FOTOS", selo: "NOVA",
+    previas: ["https://cdn.imgup.com.br/IC0sh6JLNPzFcfMgfPSzwM.webp", "https://cdn.imgup.com.br/bUqIFLwgvS92eSQJcVhOW2.webp", "https://s2.erome.com/9478/f9OCNbBE/thumbs/OWBMSNC4.jpg?v=1794191498", "https://s22.erome.com/9608/waFEaNgb/thumbs/0BXZZ36I.jpg?v=1795977750"] },
+  { id: 5, nome: "Loirinhas Gostosas", capa: "https://cdn.imgup.com.br/38QwLrN8NzDfh2TGiIwkjX.webp", descricao: "PACK COM 299+ VIDEOS E FOTOS", selo: "TOP",
+    previas: ["https://i.ibb.co/LDG06dKD/paint-blurred-gaussian-6.png", "https://i.ibb.co/kg3fhVQg/paint-blurred-gaussian-7.png", "https://i.ibb.co/wNThjKy9/videoframe-8121.png", "https://i.ibb.co/mCFQbG93/videoframe-840.png"] },
+  { id: 6, nome: "Corno & Cornuda", capa: "https://cdn.imgup.com.br/uuQv7GsEYugft7E1FTbb3n.webp", descricao: "PACK COM 299+ VIDEOS E FOTOS", selo: "TOP",
+    previas: ["https://cdn.imgup.com.br/4lMi0D0Nl8cdGlrccgKZdH.webp", "https://cdn.imgup.com.br/WOR8EsZgYJ7Hetpg2LoJkn.webp", "https://s13.erome.com/7904/ApTc6B6l/thumbs/FeIS0X4k.jpg?v=1777207825", "https://s7.erome.com/7465/Up2EaqNw/thumbs/QdkxSImr.jpg?v=1772314832"] },
+  { id: 7, nome: "Gordinhas Gostosas", capa: "https://cdn.imgup.com.br/RN5AWFiwakptjIjqfukaFb.webp", descricao: "PACK COM 299+ VIDEOS E FOTOS", selo: "NOVA",
+    previas: ["https://cdn.imgup.com.br/i75CZ0oXp9wCJNGOrj00e4.webp", "https://cdn.imgup.com.br/Pp1fOLemDtJQPnu4BYm8lw.webp", "https://s45.erome.com/6460/uLARhBou/9pmjKs0K.jpeg?v=1762449139", "https://s79.erome.com/1566/E4BvEoSm/thumbs/gtlHa54D.jpg?v=1743939844"] },
+  { id: 8, nome: "Coroas Deliciosas", capa: "https://cdn.imgup.com.br/XL0buGuMKOkwBB45WvPm7k.webp", descricao: "PACK COM 299+ VIDEOS E FOTOS", selo: "NOVA",
+    previas: ["https://i.ibb.co/Kj0r2sm9/4r-BDIC2k.jpg", "https://i.ibb.co/gFZ4ymH7/paint-blurred-gaussian-10.png", "https://i.ibb.co/XQ3DtLt/Ok-Wkkztw.jpg", "https://i.ibb.co/WNB4MYck/n8c-Tb-LEh.jpg"] },
+  { id: 9, nome: "Hentai", capa: "https://cdn.imgup.com.br/WI3diQafC1dxcZ55cWqZSQ.webp", descricao: "PACK COM 299+ VIDEOS E FOTOS", selo: "",
+    previas: ["https://cdn.imgup.com.br/zSwqXQWFYurwgJlvtI8Jrd.webp", "https://cdn.imgup.com.br/i62T364Gi8epD1h4azp8Ux.webp", "https://s10.erome.com/8749/4VkSa2nB/tLgpqPXW.jpg?v=1786048647", "https://s10.erome.com/8749/4VkSa2nB/0mNbeItl.jpg?v=1786048600"] },
+  { id: 10, nome: "Cosplay de Gostosas", capa: "https://cdn.imgup.com.br/SxTEb66P39mzLk6x3QZRrt.webp", descricao: "PACK COM 299+ VIDEOS E FOTOS", selo: "",
+    previas: ["https://i.ibb.co/SDcbmGYJ/paint-blurred-gaussian-9.png", "https://i.ibb.co/Q3ZBff5D/Wb-Wu-E1-IG.jpg", "https://i.ibb.co/WZDc5d2/2-Vssh-Vcy.jpg", "https://i.ibb.co/bRN1NTt0/HYsba-T4r.jpg"] }
+];
+
+</script>
+
+<style>
+/* ==================== CORES E FONTES (edite aqui) ==================== */
+:root{
+  --fundo:#0A0A0A;             /* fundo do site */
+  --rosa:#FF2E93;              /* cor principal */
+  --rosa-escuro:#C2185B;       /* hover e gradientes */
+  --texto:#FFFFFF;
+  --texto-2:#B3B3B3;           /* textos secundários */
+  --card:#161616;              /* fundo de cards e do plano */
+  --linha:#2A2A2A;             /* divisórias */
+  --glow:color-mix(in srgb,var(--rosa) 45%,transparent); /* brilho (calculado da --rosa) */
+  --larg:480px;--larg-m:480px;
+  --raio:14px;
+  --f-titulo:"Bebas Neue",Impact,sans-serif;
+  --f-texto:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+/* ==================== BASE ==================== */
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:var(--fundo)}
+body{background:var(--fundo);color:var(--texto);font:400 15px/1.5 var(--f-texto);-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+button{font:inherit;color:inherit}
+[id]{scroll-margin-top:72px}
+:focus-visible{outline:2px solid var(--rosa);outline-offset:3px}
+.app{max-width:var(--larg);margin:0 auto;overflow:hidden}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h2,h3{font:400 28px/1 var(--f-titulo);letter-spacing:.03em}
+
+/* Botões (mínimo 48px de altura) */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:2px solid var(--rosa);border-radius:999px;background:linear-gradient(135deg,var(--rosa),var(--rosa-escuro));color:#fff;font:700 15px var(--f-texto);letter-spacing:.02em;text-decoration:none;cursor:pointer;box-shadow:0 0 18px var(--glow);transition:transform .15s,box-shadow .2s,filter .2s}
+.btn:hover{filter:brightness(1.12);box-shadow:0 0 28px var(--glow)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;box-shadow:none}
+.btn.ghost:hover{background:color-mix(in srgb,var(--rosa) 14%,transparent)}
+.btn.grande{min-height:56px;font-size:17px;width:100%}
+.btn.peq{min-height:44px;padding:0 16px;font-size:13px}
+
+/* Logo (conteúdo vem da const LOGO) */
+.logo{display:inline-flex;align-items:center;gap:6px;font:400 28px/1 var(--f-titulo);letter-spacing:.05em;color:var(--texto);text-decoration:none}
+.logo b{font-weight:400;color:var(--rosa)}
+.logo i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--rosa);color:#fff;font:700 11px/1 var(--f-texto);letter-spacing:0;box-shadow:0 0 12px var(--glow)}
+.logo.g{font-size:46px}.logo.g i{width:38px;height:38px;font-size:15px}
+
+/* Selo NOVA / TOP */
+.selo{display:inline-block;padding:3px 8px;border-radius:6px;background:var(--rosa);color:#fff;font:700 10px/1.4 var(--f-texto);letter-spacing:.06em}
+.selo.top{background:#fff;color:var(--rosa-escuro)}
+
+/* ==================== VERIFICAÇÃO DE IDADE ==================== */
+#idade{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:rgba(10,10,10,.97);backdrop-filter:blur(14px)}
+#idade[hidden]{display:none}
+.idade-c{width:100%;max-width:360px;display:grid;gap:14px;justify-items:center;text-align:center;animation:subir .5s both}
+.idade-c .btn{width:100%}
+.idade-t{font:400 34px/1.05 var(--f-titulo);letter-spacing:.02em;margin-top:8px}
+.idade-c p{color:var(--texto-2);margin-bottom:6px}
+@keyframes subir{from{opacity:0;transform:translateY(16px)}}
+
+/* ==================== HEADER E MENU ==================== */
+header{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:var(--larg);z-index:20;display:flex;align-items:center;gap:4px;padding:calc(10px + env(safe-area-inset-top)) 8px 10px 16px;background:linear-gradient(rgba(0,0,0,.8),transparent);transition:background .3s}
+header.sol{background:rgba(10,10,10,.92);backdrop-filter:blur(10px)}
+header .btn{margin-left:auto}
+.burger{width:48px;height:48px;display:grid;place-items:center;border:0;background:none;cursor:pointer}
+#menu{position:fixed;top:calc(68px + env(safe-area-inset-top));right:max(12px,calc(50% - var(--larg) / 2 + 12px));z-index:21;width:230px;padding:6px 18px;background:var(--card);border:1px solid var(--linha);border-radius:var(--raio);box-shadow:0 12px 32px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(-8px);transition:.2s}
+#menu.on{opacity:1;visibility:visible;transform:none}
+#menu a{display:flex;align-items:center;min-height:48px;text-decoration:none}
+
+/* ==================== HERO ==================== */
+.hero{position:relative;display:flex;align-items:flex-end;min-height:560px;min-height:min(86svh,640px);background:#000 center top/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--fundo) 4%,rgba(10,10,10,.5) 42%,rgba(10,10,10,.15) 68%,rgba(10,10,10,.7))}
+.hero-c{position:relative;z-index:1;width:100%;padding:0 18px 28px}
+.hero h1{font:400 clamp(54px,18vw,84px)/.9 var(--f-titulo);letter-spacing:.01em;margin-bottom:10px}
+.hero p{max-width:34ch;margin-bottom:18px;color:var(--texto-2)}
+.acoes{display:grid;gap:10px}
+
+/* ==================== LINHAS DE MODELOS ==================== */
+.linha{position:relative;margin-top:24px}
+.linha h2{padding:0 18px 12px}
+.trilho{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:18px;padding:4px 18px 14px;scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+.card{position:relative;flex:0 0 38%;min-width:128px;max-width:170px;aspect-ratio:2/3;padding:0;border:0;border-radius:var(--raio);overflow:hidden;background:var(--card);text-align:left;cursor:pointer;scroll-snap-align:start;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px -8px var(--glow)}
+.card:active{transform:scale(.97)}
+.card img{display:block;width:100%;height:100%;object-fit:cover}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92),transparent 55%)}
+.card .selo{position:absolute;top:8px;left:8px;z-index:1}
+.card .cad{position:absolute;top:8px;right:8px;z-index:1;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.6)}
+.card .cad .ic{width:14px;height:14px}
+.card .nome{position:absolute;left:10px;right:10px;bottom:10px;z-index:1;font-weight:600;font-size:13px;line-height:1.2}
+
+/* ==================== MODAL DA MODELO ==================== */
+#modal{position:fixed;inset:0;z-index:40;overflow-y:auto;overscroll-behavior:contain;background:var(--fundo);visibility:hidden;transform:translateY(100%);transition:transform .4s cubic-bezier(.22,.8,.3,1),visibility 0s .4s}
+#modal.on{visibility:visible;transform:none;transition-delay:0s}
+.m-in{max-width:var(--larg-m);margin:0 auto;padding-bottom:120px}
+.m-x{position:sticky;top:12px;z-index:3;display:grid;place-items:center;width:48px;height:48px;margin:12px 0 -60px 14px;border:0;border-radius:50%;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);cursor:pointer}
+.m-capa{position:relative;display:flex;align-items:flex-end;gap:10px;height:52svh;max-height:460px;padding:0 18px 14px;background:#000 center top/cover}
+.m-capa::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--fundo),transparent 60%)}
+.m-capa>*{position:relative;z-index:1}
+.m-capa h2{font-size:56px;line-height:.9}
+.m-capa #m-selo{margin-bottom:6px}
+.m-bio{padding:6px 18px 22px;color:var(--texto-2)}
+.car{margin:0 18px}
+.car-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.car-h h3{font-size:24px}
+#cont{color:var(--texto-2);font-weight:600;font-variant-numeric:tabular-nums}
+.car-w{position:relative}
+#slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:var(--raio);scrollbar-width:none;box-shadow:0 0 28px -8px var(--glow)}
+#slides::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;aspect-ratio:4/5;overflow:hidden;background:var(--card);scroll-snap-align:center;scroll-snap-stop:always}
+.slide img{display:block;width:100%;height:100%;object-fit:cover}
+.bloq img{filter:blur(24px) brightness(.65);transform:scale(1.2)}
+.trava{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-weight:600;text-decoration:none}
+.trava span{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--rosa);box-shadow:0 0 28px var(--glow);transition:transform .2s}
+.trava:active span{transform:scale(.92)}
+.trava .ic{width:26px;height:26px}
+.seta{position:absolute;top:50%;margin-top:-24px;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);cursor:pointer;transition:transform .15s}
+.seta:active{transform:scale(.92)}
+#prev{left:8px}#next{right:8px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.dots i{width:8px;height:8px;border-radius:8px;background:#444;transition:width .3s,background .3s}
+.dots i.on{width:24px;background:var(--rosa)}
+.m-cta{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:var(--larg-m);padding:30px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--fundo) 45%)}
+
+/* ==================== PLANO ==================== */
+.plano{margin:40px 18px 0;padding:28px 22px 24px;border:2px solid var(--rosa);border-radius:20px;background:var(--card);text-align:center;box-shadow:0 0 0 4px color-mix(in srgb,var(--rosa) 8%,transparent),0 0 36px var(--glow)}
+.preco{margin-top:12px;font:400 78px/1 var(--f-titulo)}
+.preco small{margin-left:4px;color:var(--texto-2);font:500 16px var(--f-texto)}
+.plano ul{display:grid;gap:14px;margin:22px 0 26px;padding:0;list-style:none;text-align:left}
+.plano li{display:flex;align-items:center;gap:12px}
+.plano li .ic{color:var(--rosa)}
+
+/* ==================== FAQ ==================== */
+#faq{margin-top:44px;padding:0 18px}
+#faq h2{margin-bottom:8px}
+details{border-bottom:1px solid var(--linha)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .ic{color:var(--rosa);transition:transform .25s}
+details[open] summary .ic{transform:rotate(45deg)}
+details p{padding-bottom:18px;color:var(--texto-2)}
+
+/* ==================== RODAPÉ ==================== */
+footer{margin-top:48px;padding:32px 18px calc(96px + env(safe-area-inset-bottom));border-top:1px solid var(--linha);text-align:center;color:var(--texto-2);font-size:13px}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;margin:12px 0}
+footer nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+
+/* ==================== VISUAL NETFLIX ==================== */
+.hero{animation:fade .8s both}
+@keyframes fade{from{opacity:0}}
+.hero-c{animation:subir .8s .1s both}
+.hero-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.kicker{display:flex;align-items:center;gap:8px;color:var(--rosa);font:700 12px var(--f-texto);letter-spacing:.14em;text-transform:uppercase}
+.kicker::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--rosa);box-shadow:0 0 10px var(--glow)}
+.hero h1{text-shadow:0 4px 28px rgba(0,0,0,.7)}
+#hero-desc:empty{display:none}
+.faixa{display:flex;gap:8px;overflow-x:auto;padding:14px 18px 0;scrollbar-width:none}
+.faixa::-webkit-scrollbar{display:none}
+.faixa span{display:flex;align-items:center;gap:6px;flex:none;padding:8px 14px;border:1px solid var(--linha);border-radius:999px;background:var(--card);color:var(--texto-2);font:600 12px var(--f-texto);white-space:nowrap}
+.faixa .ic{width:14px;height:14px;color:var(--rosa)}
+.linha h2{display:flex;align-items:center}
+.linha h2::before{content:"";width:4px;height:20px;margin-right:10px;border-radius:2px;background:var(--rosa);box-shadow:0 0 12px var(--glow)}
+.t10i{position:relative;display:flex;align-items:flex-end;flex:none;scroll-snap-align:start;padding-left:4px}
+.t10i .num{z-index:0;margin-right:-24px;font:400 132px/.78 var(--f-titulo);letter-spacing:-.04em;color:var(--fundo);-webkit-text-stroke:3px var(--rosa);text-shadow:0 0 26px var(--glow)}
+.t10i .card{z-index:1;flex:0 0 118px;width:118px;min-width:0}
+.rs{display:none}
+.plano{position:relative;animation:pulso 3.2s ease-in-out infinite}
+@keyframes pulso{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--rosa) 16%,transparent),0 0 54px var(--glow)}}
+.fita{position:absolute;top:-14px;left:50%;transform:translateX(-50%);padding:5px 16px;border-radius:999px;background:linear-gradient(135deg,var(--rosa),var(--rosa-escuro));font:700 11px var(--f-texto);letter-spacing:.14em;white-space:nowrap}
+.sticky{position:fixed;left:50%;bottom:0;z-index:15;width:100%;max-width:var(--larg-m);padding:28px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--fundo) 55%);transform:translate(-50%,115%);transition:transform .35s;pointer-events:none}
+.sticky.on{transform:translate(-50%,0)}
+.sticky .btn{width:100%;pointer-events:auto}
+@media(min-width:900px){
+  :root{--larg:1280px;--larg-m:760px}
+  header{padding-left:48px;padding-right:40px}
+  .hero{min-height:680px;background-position:center 20%}
+  .hero::after{background:linear-gradient(to right,rgba(10,10,10,.88),transparent 60%),linear-gradient(to top,var(--fundo) 3%,transparent 45%)}
+  .hero-c{max-width:760px;padding:0 48px 76px}
+  .hero h1{font-size:128px}
+  .acoes{grid-auto-flow:column;justify-content:start}
+  .acoes .btn{padding:0 38px}
+  .faixa,.linha h2{padding-left:48px}
+  .trilho{padding:4px 48px 18px;scroll-padding-left:48px}
+  .card{flex:0 0 190px;max-width:none}
+  .t10i .card{flex-basis:140px;width:140px}.t10i .num{font-size:172px}
+  .plano{max-width:520px;margin-left:auto;margin-right:auto}
+  #faq{max-width:760px;margin-left:auto;margin-right:auto}
+  .sticky{display:none}
+}
+@media(hover:hover) and (min-width:900px){
+  .card:hover{transform:scale(1.07);z-index:2}
+  .rs{position:absolute;top:50%;z-index:5;display:grid;place-items:center;width:44px;height:96px;margin-top:-14px;border:0;background:rgba(0,0,0,.72);cursor:pointer;opacity:0;transition:opacity .2s}
+  .rs.l{left:0;border-radius:0 10px 10px 0}.rs.r{right:0;border-radius:10px 0 0 10px}
+  .linha:hover .rs{opacity:1}
+}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+
+<body>
+
+<!-- Ícones SVG (sprite). Usados com <svg class="ic"><use href="#i-nome"/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<!-- 1. VERIFICAÇÃO DE IDADE: o site só é liberado após confirmar -->
+<div id="idade" role="dialog" aria-modal="true" aria-labelledby="idade-t">
+  <div class="idade-c">
+    <div class="logo g"></div>
+    <div class="idade-t" id="idade-t" data-t="idadeTitulo"></div>
+    <p data-t="idadeTexto"></p>
+    <button class="btn" id="idade-sim" data-t="idadeBotao"></button>
+    <button class="btn ghost" id="idade-nao">Sair</button>
+  </div>
+</div>
+
+<!-- 2. HEADER FIXO -->
+<header>
+  <a class="logo" href="#"></a>
+  <a class="btn peq js-assinar" href="#" data-t="botaoAssinar"></a>
+  <button class="burger" id="burger" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+</header>
+<nav id="menu">
+  <a href="#modelos">Modelos</a>
+  <a href="#plano">Plano</a>
+  <a href="#faq">Perguntas frequentes</a>
+</nav>
+
+<main class="app">
+
+  <!-- 3. BANNER PRINCIPAL (usa a primeira modelo de MODELOS) -->
+  <section class="hero" id="hero">
+    <div class="hero-c">
+      <div class="hero-top"><span id="hero-selo"></span><span class="kicker" data-t="etiquetaHero"></span></div>
+      <h1 id="hero-nome"></h1>
+      <p id="hero-desc"></p>
+      <div class="acoes">
+        <a class="btn js-assinar" href="#" data-t="botaoHero"></a>
+        <button class="btn ghost" id="hero-previa" data-t="botaoPrevia"></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="faixa" id="faixa"></div>
+
+  <!-- 4. LINHAS DE MODELOS (geradas pelo JavaScript a partir de MODELOS e SECOES) -->
+  <div id="modelos"></div>
+
+  <!-- 6. PLANO DE ASSINATURA -->
+  <section class="plano" id="plano">
+    <span class="fita" data-t="planoSelo"></span>
+    <h2 data-t="planoTitulo"></h2>
+    <div class="preco">R$ <span data-preco></span><small data-t="periodo"></small></div>
+    <ul id="beneficios"></ul>
+    <a class="btn grande js-assinar" href="#" data-t="planoBotao"></a>
+  </section>
+
+  <!-- 7. FAQ (ajuste os textos conforme as regras do seu checkout) -->
+  <section id="faq">
+    <h2 data-t="faqTitulo"></h2>
+    <div id="faq-lista"></div>
+  </section>
+
+  <!-- 8. RODAPÉ -->
+  <footer>
+    <div class="logo"></div>
+    <nav id="rodape-nav"></nav>
+    <p data-t="rodape"></p>
+    <p data-t="copyright"></p>
+  </footer>
+</main>
+
+<!-- 5. PÁGINA DA MODELO (tela cheia) -->
+<div id="modal" role="dialog" aria-modal="true" aria-label="Modelo">
+  <div class="m-in">
+    <button class="m-x" id="m-x" aria-label="Fechar"><svg class="ic"><use href="#i-left"/></svg></button>
+    <div class="m-capa" id="m-capa"><h2 id="m-nome"></h2><span id="m-selo"></span></div>
+    <p class="m-bio" id="m-bio"></p>
+    <div class="car">
+      <div class="car-h"><h3>Prévias</h3><span id="cont"></span></div>
+      <div class="car-w">
+        <div id="slides"></div>
+        <button class="seta" id="prev" aria-label="Anterior"><svg class="ic"><use href="#i-left"/></svg></button>
+        <button class="seta" id="next" aria-label="Próxima"><svg class="ic"><use href="#i-right"/></svg></button>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+  <div class="m-cta"><a class="btn grande js-assinar" href="#" data-t="botaoModal"></a></div>
+</div>
+
+<div class="sticky" id="sticky"><a class="btn js-assinar" href="#" data-t="botaoHero"></a></div>
+
+<script>
+/* ==================== LÓGICA (não precisa mexer daqui para baixo) ==================== */
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ic = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const seloHTML = m => m.selo ? `<span class="selo ${esc(m.selo.toLowerCase())}">${esc(m.selo)}</span>` : "";
+const modal = $("#modal"), slides = $("#slides");
+let total = 0;
+
+// Logo e preço (vêm das variáveis de configuração)
+$$(".logo").forEach(l => l.innerHTML = LOGO);
+$$("[data-preco]").forEach(e => e.textContent = PRECO);
+
+// Aplica o CONFIG: cores, textos, listas
+const T = CONFIG.textos, RS = document.documentElement.style;
+RS.setProperty("--rosa", CONFIG.cores.rosa); RS.setProperty("--rosa-escuro", CONFIG.cores.rosaEscuro); RS.setProperty("--fundo", CONFIG.cores.fundo);
+$('meta[name="theme-color"]').content = CONFIG.cores.fundo;
+document.title = CONFIG.tituloAba;
+$$("[data-t]").forEach(e => e.textContent = String(T[e.dataset.t] ?? "").replace("{preco}", PRECO));
+$("#faixa").innerHTML = CONFIG.faixa.map(f => `<span>${ic("check")}${esc(f)}</span>`).join("");
+$("#beneficios").innerHTML = CONFIG.beneficios.map(b => `<li>${ic("check")}${esc(b)}</li>`).join("");
+$("#faq-lista").innerHTML = CONFIG.faq.map(f => `<details name="faq"><summary>${esc(f.p)}${ic("plus")}</summary><p>${esc(f.r)}</p></details>`).join("");
+$("#rodape-nav").innerHTML = CONFIG.rodapeLinks.map(l => `<a href="${esc(l.url)}">${esc(l.texto)}</a>`).join("");
+
+// Banner principal = primeira modelo
+const H = MODELOS[0];
+$("#hero").style.backgroundImage = `url("${H.capa}")`;
+$("#hero-nome").textContent = H.nome;
+$("#hero-desc").textContent = H.descricao;
+$("#hero-selo").innerHTML = seloHTML(H);
+$("#hero-previa").onclick = () => abrir(H.id);
+
+// Linhas horizontais geradas a partir de MODELOS + SECOES
+const card = m => `<button class="card" data-id="${m.id}" aria-label="Abrir ${esc(m.nome)}">
+  <img src="${esc(m.capa)}" alt="" loading="lazy" onerror="this.remove()">${seloHTML(m)}
+  <span class="cad">${ic("lock")}</span><span class="nome">${esc(m.nome)}</span></button>`;
+const REGRAS = { nova: m => m.selo === "NOVA", top: m => m.selo === "TOP" };
+$("#modelos").innerHTML = CONFIG.secoes.map(s => {
+  const n = +s.n || 10;
+  let l = s.regra === "primeiras" ? MODELOS.slice(0, n) : s.regra === "top10" ? MODELOS.slice(0, 10) : MODELOS.filter(REGRAS[s.regra] || (() => true));
+  if (s.regra === "inversa") l = l.slice().reverse();
+  if (!l.length) return "";
+  const t10 = s.regra === "top10";
+  const itens = l.map((m, i) => t10 ? `<div class="t10i"><span class="num">${i + 1}</span>${card(m)}</div>` : card(m)).join("");
+  return `<section class="linha${t10 ? " top10" : ""}"><h2>${esc(s.titulo)}</h2>
+    <button class="rs l" aria-label="Anterior">${ic("left")}</button><div class="trilho">${itens}</div><button class="rs r" aria-label="Próximo">${ic("right")}</button></section>`;
+}).join("");
+
+// Página da modelo + carrossel de prévias
+function abrir(id) {
+  const m = MODELOS.find(x => x.id == id);
+  if (!m) return;
+  $("#m-capa").style.backgroundImage = `url("${m.capa}")`;
+  $("#m-nome").textContent = m.nome;
+  $("#m-selo").innerHTML = seloHTML(m);
+  $("#m-bio").textContent = m.descricao;
+  total = m.previas.length;
+  slides.innerHTML = m.previas.map((u, i) => {
+    const img = `<img src="${esc(u)}" alt="Prévia ${i + 1} de ${esc(m.nome)}" loading="lazy">`;
+    return i < PREVIAS_LIVRES
+      ? `<div class="slide">${img}</div>`
+      : `<div class="slide bloq">${img}<a class="trava js-assinar" href="#"><span>${ic("lock")}</span>Assine para liberar</a></div>`;
+  }).join("");
+  $("#dots").innerHTML = m.previas.map(() => "<i></i>").join("");
+  slides.scrollLeft = 0; modal.scrollTop = 0; marcar(0);
+  modal.classList.add("on");
+  document.body.classList.add("lock");
+}
+function fechar() { modal.classList.remove("on"); document.body.classList.remove("lock"); }
+function marcar(i) {
+  $("#cont").textContent = `${i + 1}/${total}`;
+  $$("#dots i").forEach((d, k) => d.classList.toggle("on", k === i));
+}
+slides.addEventListener("scroll", () => marcar(Math.round(slides.scrollLeft / slides.clientWidth)), { passive: true });
+$("#prev").onclick = () => slides.scrollBy({ left: -slides.clientWidth, behavior: "smooth" });
+$("#next").onclick = () => slides.scrollBy({ left: slides.clientWidth, behavior: "smooth" });
+$("#m-x").onclick = fechar;
+addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
+
+// Todos os botões "Assinar" (classe js-assinar) e os cards das modelos
+function assinar() {
+  if (LINK_ASSINATURA.startsWith("COLE_")) return alert("Cole o link do seu checkout em LINK_ASSINATURA, no início do arquivo.");
+  location.href = LINK_ASSINATURA;
+}
+document.addEventListener("click", e => {
+  const rs = e.target.closest(".rs");
+  if (rs) return rs.parentElement.querySelector(".trilho").scrollBy({ left: (rs.classList.contains("l") ? -1 : 1) * rs.parentElement.clientWidth * .8, behavior: "smooth" });
+  if (e.target.closest(".js-assinar")) { e.preventDefault(); return assinar(); }
+  const c = e.target.closest(".card");
+  if (c) abrir(c.dataset.id);
+});
+
+// Header e menu
+addEventListener("scroll", () => {
+  $("header").classList.toggle("sol", scrollY > 40);
+  $("#sticky").classList.toggle("on", scrollY > 520);
+}, { passive: true });
+$("#burger").onclick = () => $("#menu").classList.toggle("on");
+$("#menu").onclick = () => $("#menu").classList.remove("on");
+
+// Verificação de idade (lembra a confirmação até fechar a aba)
+const gate = $("#idade");
+let ok = false;
+try { ok = sessionStorage.getItem("cp18") === "1"; } catch (e) {}
+gate.hidden = ok;
+document.body.classList.toggle("lock", !ok);
+$("#idade-sim").onclick = () => {
+  try { sessionStorage.setItem("cp18", "1"); } catch (e) {}
+  gate.hidden = true;
+  document.body.classList.remove("lock");
+};
+$("#idade-nao").onclick = () => location.href = URL_SAIR;
+</script>
+</body>
+</html>
